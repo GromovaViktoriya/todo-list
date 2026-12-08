@@ -1,0 +1,57 @@
+.app {
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+input{
+    cursor: pointer;
+}
+
+button {
+    cursor:pointer;
+}
+
+.input-task-form {
+    display: flex;
+    gap: 10px;
+}
+
+.input-btn {
+    padding: 6px;
+    border-radius: 6px;
+}
+
+.task{
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.taskCheckBlock{
+    display: flex;
+    gap: 6px;
+}
+
+.task-title{
+    width: 300px;
+    font-weight: bold;
+}
+
+.checked{
+    text-decoration: line-through;
+    color: gray
+}
+
+.taskBtn{
+    padding: 3px;
+}
+
+.edit-input{
+    width: 300px;
+    padding: 5px;
+}
