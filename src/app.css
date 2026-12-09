@@ -6,52 +6,109 @@
     align-items: center;
 }
 
-input{
+p {
+    margin: 0;
+}
+
+.todolist-container {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 450px;
+    border: 2px solid gray;
+    border-radius: 15px;
+}
+
+input {
+    height: 25px;
     cursor: pointer;
+    border-radius: 5px;
+    outline: none;
+    border: 1px solid gray;
+}
+
+.input-text {
+    flex-grow: 2;
+}
+
+.error {
+   border: 1px solid red;
 }
 
 button {
-    cursor:pointer;
+    padding: 5px;
+    cursor: pointer;
+    border-radius: 6px;
+    border: 1px solid gray;
 }
 
 .input-task-form {
     display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
     gap: 10px;
+}
+
+.error-message {
+    color: red;
+    margin: 5px 0;
+    align-self: start;
 }
 
 .input-btn {
     padding: 6px;
     border-radius: 6px;
+    border: 1px solid gray;
 }
 
-.task{
-    height: 50px;
+.tasks-list {
+    width: 100%;
+}
+
+.task {
+    padding: 10px 0;
+    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 6px;
 }
 
-.taskCheckBlock{
+.taskCheckBlock {
     display: flex;
+    flex-grow: 1;
+    align-items: center;
     gap: 6px;
 }
 
-.task-title{
-    width: 300px;
-    font-weight: bold;
+.task-title {
+    flex-grow: 2;
 }
 
-.checked{
+.checked {
     text-decoration: line-through;
     color: gray
 }
 
-.taskBtn{
-    padding: 3px;
+.taskBtn {
+    padding: 5px;
 }
 
-.edit-input{
-    width: 300px;
-    padding: 5px;
+.filtered-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
 }
