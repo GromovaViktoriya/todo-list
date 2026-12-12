@@ -6,11 +6,14 @@ import {AuthPage} from "./AuthPage.jsx";
 export const Routing = ({isAuth, onAuthSuccess}) => {
     return (
         <Routes>
-            <Route element={
-                       isAuth
-                           ? <Navigate to="/todolist" replace/>
-                           : <LoginPage onAuthSuccess={onAuthSuccess}/>
-                   }/>
+            <Route
+                path="/login"
+                element={
+                    isAuth
+                        ? <Navigate to="/todolist" replace/>
+                        : <LoginPage onAuthSuccess={onAuthSuccess}/>
+                }
+            />
             <Route
                 path="/"
                 element={

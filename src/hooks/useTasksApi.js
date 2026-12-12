@@ -6,20 +6,21 @@ export const useTasksApi = () => {
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState(null)
 
-    const fetchTasks = async () => {
-        try {
-            setError(null)
-            const res = await getTasks()
-            setTasks(res.data)
-        } catch (error) {
-            setError(error.message)
-        } finally {
-            setIsLoading(false)
-        }
+    const handleTasksLoaded = (res) => {
+        setError(null)
+        setTasks(res.data)
     }
 
+    const handleTasksError = (error) => {
+        setError(error.message)
+    }
+
+    const finishLoading = () => setIsLoading(false)
+
+    const fetchTasks = () => getTasks().then(handleTasksLoaded, handleTasksError).finally(finishLoading)
+
     useEffect(() => {
-        fetchTasks()
+        getTasks().then(handleTasksLoaded, handleTasksError).finally(finishLoading)
     }, [])
 
     const createTaskHandler = async (body) => {
@@ -27,8 +28,10 @@ export const useTasksApi = () => {
             setError(null)
             const res = await createTask(body)
             setTasks(prevTasks => [res, ...prevTasks])
+            return true
         } catch (error) {
             setError(error.message)
+            return false
         }
     }
 
@@ -71,12 +74,18 @@ export const useTasksApi = () => {
         if (tasksToDelete.length === 0) {
             return
         }
-        try {
-            setError(null)
-            await Promise.all(tasksToDelete.map(task => deleteTask(task.id)))
-            setTasks(prevState => prevState.filter(task => !task.completed))
-        } catch (error) {
-            setError(error.message)
+        setError(null)
+        const results = await Promise.allSettled(tasksToDelete.map(task => deleteTask(task.id)))
+        const deletedIds = new Set(
+            tasksToDelete
+                .filter((_, i) => results[i].status === 'fulfilled')
+                .map(task => task.id)
+        )
+        setTasks(prevState => prevState.filter(task => !deletedIds.has(task.id)))
+
+        const failed = results.find(result => result.status === 'rejected')
+        if (failed) {
+            setError(failed.reason?.message ?? 'Не удалось удалить часть задач')
         }
     }
 

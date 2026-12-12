@@ -16,6 +16,6 @@ export const TasksList = ({tasks, deleteTask, editTask, isDoneChecked}) => {
                     )
                 })
             }
-        < /div>
+        </div>
     )
 }

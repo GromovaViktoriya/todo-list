@@ -34,15 +34,15 @@ export const AuthPage = ({onAuthSuccess}) => {
             <form className='form' onSubmit={handleSubmit}>
                 <div className='form-group'>
                     <label htmlFor="email">E-mail</label>
-                    <input className='form-input' type="email" name='email'/>
+                    <input className='form-input' id='email' type="email" name='email'/>
                 </div>
                 <div className='form-group'>
                     <label htmlFor="password">Пароль</label>
-                    <input className='form-input' type="password" name='password'/>
+                    <input className='form-input' id='password' type="password" name='password'/>
                 </div>
                 <div className='form-group'>
                     <label htmlFor="name">Имя:</label>
-                    <input className='form-input' type="text" name='name'/>
+                    <input className='form-input' id='name' type="text" name='name'/>
                 </div>
                 <button type='submit'
                         disabled={isLoading}>Зарегистрироваться</button>

@@ -16,15 +16,18 @@ export const InputTaskForm = ({createTaskHandler}) => {
         }
     }
     const handleClick = async () => {
+        if (loading) return;
+
         if (text.trim() === '') {
             setError('Нельзя добавить пустую задачу');
-        } else {
-            setLoading(true);
-            const newTask = {
-                title: text.trim(),
-            }
-            await createTaskHandler(newTask)
-            setText('')
+            return;
+        }
+
+        setLoading(true);
+        try {
+            const isCreated = await createTaskHandler({title: text.trim()})
+            if (isCreated) setText('')
+        } finally {
             setLoading(false);
         }
     }

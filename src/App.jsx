@@ -4,25 +4,19 @@ import {useEffect, useState} from "react";
 import {me} from "./API.js";
 import {useNavigate} from "react-router";
 
+const hasToken = () => Boolean(localStorage.getItem('token'));
 
 function App() {
     const [username, setUsername] = useState("");
     const [isAuth, setIsAuth] = useState(false);
-    const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+    const [isCheckingAuth, setIsCheckingAuth] = useState(hasToken);
     const [error, setError] = useState(null);
     const navigate = useNavigate();
 
     const getMe = async () => {
-        const token = localStorage.getItem('token');
-        if (!token) {
-            setIsAuth(false);
-            setIsCheckingAuth(false);
-            return;
-        }
-
         try {
-            setError(null);
             const res = await me();
+            setError(null);
             setUsername(res.name);
             setIsAuth(true);
         } catch (err) {
@@ -32,6 +26,7 @@ function App() {
                 setUsername("");
             } else {
                 setError(err.message);
+                setIsAuth(true);
             }
         } finally {
             setIsCheckingAuth(false);
@@ -39,13 +34,16 @@ function App() {
     };
 
     useEffect(() => {
-        getMe();
+        if (hasToken()) {
+            getMe();
+        }
     }, []);
 
     const handleLogout = () => {
-        localStorage.clear();
+        localStorage.removeItem('token');
         setIsAuth(false);
         setUsername("");
+        setError(null);
         navigate('/login');
     }
 
@@ -58,7 +56,7 @@ function App() {
             <header className='app-header'>
                 {isAuth && <button onClick={handleLogout}>Выйти из аккаунта</button>}
             </header>
-            {isAuth && <p>Добро пожаловать, {username}!</p>}
+            {isAuth && username && <p>Добро пожаловать, {username}!</p>}
             {error && <p className='error-message'>{error}</p>}
             <Routing isAuth={isAuth} onAuthSuccess={getMe}/>
         </div>
