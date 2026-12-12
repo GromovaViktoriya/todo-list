@@ -3,7 +3,7 @@ import {login} from "./API.js";
 import {Header} from "./Header.jsx";
 import {useState} from "react";
 
-export const LoginPage = () => {
+export const LoginPage = ({onAuthSuccess}) => {
     const [error, setError] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
     const navigate = useNavigate();
@@ -18,7 +18,8 @@ export const LoginPage = () => {
             setIsLoading(true);
             const res = await login(data)
             localStorage.setItem("token", res.access_token);
-            navigate('/todolist')
+            await onAuthSuccess();
+            navigate('/todolist', { replace: true });
         } catch (error) {
             setError(error.message);
         }
