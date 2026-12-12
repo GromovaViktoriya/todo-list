@@ -1,6 +1,6 @@
 import {useState} from "react";
 
-export const InputTaskForm = ({setTasks}) => {
+export const InputTaskForm = ({createTaskHandler}) => {
     const [text, setText] = useState('');
     const [error, setError] = useState(null);
 
@@ -8,16 +8,20 @@ export const InputTaskForm = ({setTasks}) => {
         setError(null);
         setText(e.target.value);
     }
+
+    const handleKeyDown = (e) => {
+        if (e.key === "Enter") {
+            handleClick()
+        }
+    }
     const handleClick = () => {
         if (text.trim() === '') {
             setError('Нельзя добавить пустую задачу');
         } else {
             const newTask = {
-                id: crypto.randomUUID(),
-                title: text,
-                isDone: false
+                title: text.trim(),
             }
-            setTasks(prevTasks => [...prevTasks, newTask]);
+            void createTaskHandler(newTask)
             setText('')
         }
 
@@ -27,9 +31,10 @@ export const InputTaskForm = ({setTasks}) => {
         <>
             <div className="input-task-form">
                 <input type="text"
-                       className={`input-text ${error && 'error'}`}
+                       className={`input-text ${error? 'error': ''}`}
                        value={text}
                        onChange={handleChange}
+                       onKeyDown={handleKeyDown}
                        placeholder="Введите текст задачи..."
                 />
                 <button className='input-btn' onClick={handleClick}>Добавить</button>

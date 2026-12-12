@@ -1,7 +1,7 @@
-export const Header = () => {
+export const Header = ({title}) => {
     return (
         <header className="header">
-            <h1>Мой To-Do-list</h1>
+            <h1>{title}</h1>
         </header>
     )
 }

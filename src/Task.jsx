@@ -44,11 +44,11 @@ export const Task = ({task, deleteTask, editTask, isDoneChecked}) => {
     return (
         <div className='task'>
             <div className={'taskCheckBlock'}>
-                <input type='checkbox' checked={task.isDone} onClick={handleIsDone}/>
+                <input type='checkbox' checked={task.completed} onChange={handleIsDone}/>
                 {isEdited
                     ? <input type="text" value={newTitle} className='input-text' onChange={handleNewTitle}
                              onKeyDown={handleKeyDown} onBlur={handleCancel} autoFocus/>
-                    : <p className={`task-title ${task.isDone ? 'checked' : ''}`}
+                    : <p className={`task-title ${task.completed ? 'checked' : ''}`}
                          onDoubleClick={openEdit}>{task.title}</p>
                 }
             </div>
