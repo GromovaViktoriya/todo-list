@@ -3,8 +3,9 @@ import {InputTaskForm} from "./InputTaskForm.jsx";
 import {TasksList} from "./TasksList.jsx";
 import {FilterButtons} from "./FilterButtons.jsx";
 import {Footer} from "./Footer.jsx";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {useTasksApi} from "./hooks/useTasksApi.js";
+import {useNavigate} from "react-router";
 
 export const TodolistPage = () => {
     const [filter, setFilter] = useState('all')
@@ -19,6 +20,14 @@ export const TodolistPage = () => {
         updateTaskHandler,
     } = useTasksApi();
 
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+        if (!token) {
+            navigate('/login');
+        }
+    })
 
     const deleteTask = (id) => {
        void deleteTaskHandler(id)

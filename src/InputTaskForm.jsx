@@ -3,6 +3,7 @@ import {useState} from "react";
 export const InputTaskForm = ({createTaskHandler}) => {
     const [text, setText] = useState('');
     const [error, setError] = useState(null);
+    const [loading, setLoading] = useState(false);
 
     const handleChange = (e) => {
         setError(null);
@@ -14,17 +15,18 @@ export const InputTaskForm = ({createTaskHandler}) => {
             handleClick()
         }
     }
-    const handleClick = () => {
+    const handleClick = async () => {
         if (text.trim() === '') {
             setError('Нельзя добавить пустую задачу');
         } else {
+            setLoading(true);
             const newTask = {
                 title: text.trim(),
             }
-            void createTaskHandler(newTask)
+            await createTaskHandler(newTask)
             setText('')
+            setLoading(false);
         }
-
     }
 
     return (
@@ -37,7 +39,7 @@ export const InputTaskForm = ({createTaskHandler}) => {
                        onKeyDown={handleKeyDown}
                        placeholder="Введите текст задачи..."
                 />
-                <button className='input-btn' onClick={handleClick}>Добавить</button>
+                <button className='input-btn' onClick={handleClick} disabled={loading}>Добавить</button>
             </div>
             {error && <p className='error-message'>{error}</p>}
         </>
